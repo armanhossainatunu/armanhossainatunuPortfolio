@@ -1,108 +1,125 @@
-# Arman Hossain Atunu Portfolio - React Version
+# Arman Hossain Atunu - Portfolio
 
-A modern, responsive portfolio website built with React.js, featuring dark/light theme toggle, smooth animations, and a clean design.
+A modern, responsive personal portfolio for **Arman Hossain Atunu**, an AI Full-Stack Developer. The site presents his background, experience, education, technical skills, featured projects, and contact information.
 
-## Features
+**Repository:** https://github.com/armanhossainatunu/armanhossainatunuPortfolio
 
-- ✨ Modern React.js architecture with functional components and hooks
-- 🎨 Tailwind CSS for styling with custom design system
-- 🌙 Dark/Light theme toggle with persistent storage
-- 📱 Fully responsive design
-- 🎭 Smooth animations and hover effects
-- 📧 Contact form with state management
-- 🎯 Clean component structure and reusable code
+## Highlights
+
+- Responsive desktop and mobile navigation
+- Persistent dark and light themes
+- Reduced-motion support for accessible animations
+- Animated hero, profile, and technology sections
+- About, experience, education, skills, projects, and contact sections
+- Featured project cards with live demo and GitHub links
+- Contact form that opens the visitor's email application
+- Fixed social links, WhatsApp chat, and back-to-top controls
+- Welcome screen and toast notifications
 
 ## Tech Stack
 
-- **React.js** - Frontend framework
-- **Tailwind CSS** - Utility-first CSS framework
-- **Context API** - State management for theme
-- **Font Awesome** - Icons
-- **Google Fonts** - Typography (Outfit font family)
+- React 18
+- Create React App
+- Tailwind CSS via CDN
+- Framer Motion
+- React Icons
+- Font Awesome
+- Google Fonts - Outfit
+- React Toastify
+
+## Sections
+
+- Home / Hero
+- About
+- Experience
+- Skills
+- Education
+- Projects
+- Contact
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v14 or higher)
-- npm or yarn
+- Node.js 14 or newer
+- npm
 
 ### Installation
 
-1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd arman-portfolio
-```
-
-2. Install dependencies:
-```bash
+git clone https://github.com/armanhossainatunu/armanhossainatunuPortfolio.git
+cd armanhossainatunuPortfolio
 npm install
 ```
 
-3. Start the development server:
+### Run Locally
+
 ```bash
 npm start
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+The development server opens at [http://localhost:3000](http://localhost:3000).
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm run build` | Create an optimized production build |
+| `npm test` | Run the test suite in watch mode |
+| `npm run eject` | Export Create React App configuration |
 
 ## Project Structure
 
-```
+```text
 src/
 ├── components/
-│   ├── About.js          # About section component
-│   ├── BackgroundElements.js # Background visual effects
-│   ├── Contact.js        # Contact form and info
-│   ├── Hero.js          # Hero/landing section
-│   ├── Navbar.js        # Navigation component
-│   ├── Projects.js      # Projects showcase
-│   ├── Skills.js        # Technical skills grid
-│   ├── SocialSidebar.js # Fixed social links sidebar
-│   └── TechBanner.js    # Technology logos banner
+│   ├── About.js
+│   ├── BackToTop.js
+│   ├── BackgroundElements.js
+│   ├── Contact.js
+│   ├── Education.js
+│   ├── Experience.js
+│   ├── Footer.js
+│   ├── Hero.js
+│   ├── Navbar.js
+│   ├── Projects.js
+│   ├── Skills.js
+│   ├── SocialSidebar.js
+│   ├── WelcomeLoader.js
+│   └── WhatsAppChat.js
 ├── contexts/
-│   └── ThemeContext.js  # Theme management context
-├── App.js               # Main app component
-├── index.js            # React entry point
-└── index.css           # Global styles and animations
+│   └── ThemeContext.js
+├── utils/
+│   └── animations.js
+├── App.js
+├── index.js
+└── index.css
 ```
 
 ## Customization
 
-### Colors
-The color scheme is defined in the Tailwind config within `public/index.html`. Main colors:
-- Primary: `#C026D3` (Fuchsia)
-- Accent Pink: `#EC4899`
-- Accent Purple: `#A855F7`
+- Update personal introduction and profile content in `src/components/Hero.js` and `src/components/About.js`.
+- Update work history in `src/components/Experience.js`.
+- Update education details in `src/components/Education.js`.
+- Update skill groups in `src/components/Skills.js`.
+- Update project names, descriptions, images, and links in `src/components/Projects.js`.
+- Update email, phone, location, and social links in `src/components/Contact.js`.
+- Theme colors and fonts are configured in `public/index.html`.
 
-### Content
-Update the content in each component file:
-- Personal info in `Hero.js` and `About.js`
-- Skills in `Skills.js`
-- Projects in `Projects.js`
-- Contact info in `Contact.js`
+The contact form does not send through an API or store form submissions. It validates the entered information and creates a `mailto:` link for the visitor's default email application.
 
-### Images
-Replace the image URLs in the components with your own images.
-
-## Available Scripts
-
-- `npm start` - Runs the app in development mode
-- `npm build` - Builds the app for production
-- `npm test` - Launches the test runner
-- `npm eject` - Ejects from Create React App (one-way operation)
-
-## Deployment
-
-Build the project for production:
+## Production Build
 
 ```bash
 npm run build
 ```
 
-The build folder will contain the optimized production files ready for deployment.
+The generated files are placed in `build/` and can be deployed to Netlify, Vercel, or another static hosting provider.
 
-## License
+## Author
 
-This project is open source and available under the [MIT License](LICENSE).
+**Arman Hossain Atunu**
+
+- GitHub: https://github.com/armanhossainatunu
+- LinkedIn: https://www.linkedin.com/in/armanhossainatunu
