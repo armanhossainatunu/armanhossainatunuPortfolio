@@ -15,6 +15,8 @@ import WelcomeLoader from './components/WelcomeLoader';
 // import TechBanner from './components/TechBanner';
 import BackgroundElements from './components/BackgroundElements';
 import Experience from './components/Experience';
+import BackToTop from './components/BackToTop';
+import WhatsAppChat from './components/WhatsAppChat';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -52,6 +54,8 @@ function App() {
           pauseOnHover
           theme="colored"
         />
+        <BackToTop />
+         <WhatsAppChat />
       </div>
     </ThemeProvider>
   );

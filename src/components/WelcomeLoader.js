@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const welcomeTexts = [
+  "Welcome to my Portfolio",
+  "Loading Experience...",
+  "Almost Ready!"
+];
+
 const WelcomeLoader = ({ onLoadingComplete }) => {
   const [currentText, setCurrentText] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
-
-  const welcomeTexts = [
-    "Welcome to my Portfolio",
-    "Loading Experience...",
-    "Almost Ready!"
-  ];
 
   useEffect(() => {
     const textInterval = setInterval(() => {
@@ -108,7 +108,7 @@ const WelcomeLoader = ({ onLoadingComplete }) => {
               transition={{ delay: 1, duration: 0.5 }}
               className="text-gray-400 mt-4 text-sm"
             >
-              Frontend Developer
+            AI Full-Stack Developer
             </motion.p>
           </div>
 
