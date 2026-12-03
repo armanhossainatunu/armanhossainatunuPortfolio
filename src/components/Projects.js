@@ -1,9 +1,27 @@
-
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 const projects = [
+  {
+    title: "RentNest",
+    subtitle: "Modern Rental Property Platform",
+    description:
+      "A modern rental platform that helps users discover, explore, and find their ideal rental properties with an intuitive interface and seamless property browsing experience.",
+    image: "https://i.ibb.co.com/8HDx5Ky/Screenshot-2026-12-03-131809.png",
+    liveLink: "https://rentnest-psi.vercel.app",
+    gitHubLink: "https://github.com/armanhossainatunu/RentNest_FrontEnd",
+    featured: true,
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "PostgreSQL",
+      "Prisma",
+    ],
+  },
   {
     title: "Digital Life Lessons",
     subtitle: "Personal Growth Platform",
@@ -61,6 +79,25 @@ const projects = [
 
 const Projects = () => {
   const shouldReduceMotion = useReducedMotion();
+  const projectsGridRef = useRef(null);
+  const projectsPerPage = 3;
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(projects.length / projectsPerPage);
+  const startIndex = (currentPage - 1) * projectsPerPage;
+  const visibleProjects = projects.slice(
+    startIndex,
+    startIndex + projectsPerPage,
+  );
+
+  const goToPage = (page) => {
+    setCurrentPage(page);
+    requestAnimationFrame(() => {
+      projectsGridRef.current?.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+  };
 
   const sectionVariants = {
     hidden: { opacity: 0 },
@@ -131,13 +168,15 @@ const Projects = () => {
 
         {/* Project Cards */}
         <motion.div
+          key={currentPage}
+          ref={projectsGridRef}
           variants={sectionVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+          className="grid scroll-mt-24 grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
         >
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.article
               key={project.title}
               variants={fadeUp}
@@ -157,7 +196,7 @@ const Projects = () => {
                   src={project.image}
                   alt={`${project.title} project preview`}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
+                  className="h-full w-full  transition-transform duration-300 group-hover:scale-105"
                 />
 
                 {/* Image Overlay */}
@@ -165,7 +204,7 @@ const Projects = () => {
 
                 {/* Project Number */}
                 <span className="absolute left-4 top-4 rounded-lg border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-bold tracking-wider text-white backdrop-blur-md">
-                  PROJECT 0{index + 1}
+                  PROJECT 0{startIndex + index + 1}
                 </span>
 
                 {/* Hover Actions */}
@@ -175,7 +214,9 @@ const Projects = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${project.title} source code on GitHub`}
-                    whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { scale: 1.08 }
+                    }
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
                     className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/95 text-gray-900 shadow-xl transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
@@ -187,7 +228,9 @@ const Projects = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${project.title} live demo`}
-                    whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { scale: 1.08 }
+                    }
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
                     className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/95 text-gray-900 shadow-xl transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
@@ -241,7 +284,6 @@ const Projects = () => {
                   >
                     Live Preview
                     <FaArrowUpRightFromSquare />
-
                   </a>
 
                   <a
@@ -258,6 +300,50 @@ const Projects = () => {
             </motion.article>
           ))}
         </motion.div>
+
+        {totalPages > 1 && (
+          <nav
+            aria-label="Projects pagination"
+            className="mt-10 flex items-center justify-center gap-2"
+          >
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:text-gray-300"
+            >
+              Previous
+            </button>
+
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+              (page) => (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => goToPage(page)}
+                  aria-label={`Go to project page ${page}`}
+                  aria-current={currentPage === page ? "page" : undefined}
+                  className={`h-10 w-10 rounded-lg border text-sm font-semibold transition-colors ${
+                    currentPage === page
+                      ? "border-primary bg-primary text-white"
+                      : "border-gray-300 text-gray-700 hover:border-primary hover:text-primary dark:border-white/15 dark:text-gray-300"
+                  }`}
+                >
+                  {page}
+                </button>
+              ),
+            )}
+
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:text-gray-300"
+            >
+              Next
+            </button>
+          </nav>
+        )}
 
         {/* More Projects CTA */}
         <motion.div
@@ -277,9 +363,7 @@ const Projects = () => {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 rounded-xl border border-gray-300 bg-white/70 px-6 py-3.5 text-sm font-semibold text-gray-800 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-primary"
           >
-            {/* <FaFolderOpen /> */}
             Explore All Projects
-            {/* <FaArrowUpRightFromSquare className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" /> */}
           </a>
         </motion.div>
       </div>
